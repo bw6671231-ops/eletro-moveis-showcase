@@ -1,23 +1,56 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { StoreLayout } from "@/components/store/StoreLayout";
+import { ProductCard, EmptyProducts } from "@/components/store/ProductCard";
+import { Button } from "@/components/ui/button";
+import { fetchProducts } from "@/lib/shopify";
+import { settingsQuery, defaultSettings } from "@/lib/site-settings";
+import hero from "@/assets/furniture-hero.asset.json";
+import sala from "@/assets/sala.asset.json";
+import quarto from "@/assets/quarto.asset.json";
+import jantar from "@/assets/jantar.asset.json";
+import cozinha from "@/assets/cozinha.asset.json";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({ meta: [
+    { title: "Eletrô Móveis Multimarcas | Móveis em Várzea, RN" },
+    { name: "description", content: "Móveis, colchões e eletrodomésticos em Várzea, Rio Grande do Norte." },
+    { property: "og:title", content: "Eletrô Móveis Multimarcas" },
+    { property: "og:description", content: "Móveis, colchões e eletrodomésticos em Várzea, Rio Grande do Norte." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const cats = [["Sala", "sofá", sala.url], ["Quarto", "cama", quarto.url], ["Jantar", "mesa", jantar.url], ["Eletrodomésticos", "geladeira", cozinha.url]] as const;
+
 function Index() {
+  const s = useQuery(settingsQuery).data ?? defaultSettings;
+  const { data: products, isLoading } = useQuery({ queryKey: ["products", undefined], queryFn: () => fetchProducts() });
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <StoreLayout>
+      <section className="relative min-h-[82vh] overflow-hidden">
+        <img src={hero.url} alt="Sala com sofá claro e móveis de madeira" className="absolute inset-0 size-full object-cover" />
+        <div className="relative mx-auto flex min-h-[82vh] max-w-7xl items-center px-5">
+          <div className="rise max-w-xl bg-background/85 p-8 backdrop-blur-sm md:p-12">
+            <p className="eyebrow">Várzea · Rio Grande do Norte</p>
+            <h1 className="mt-4 text-5xl leading-[1.02] md:text-7xl">{s.heroTitle}</h1>
+            <p className="mt-6 text-muted-foreground">{s.heroText}</p>
+            <Button variant="hero" size="lg" className="mt-8" asChild><Link to="/produtos" search={{ q: undefined }}>Ver produtos</Link></Button>
+          </div>
+        </div>
+      </section>
+      <section className="mx-auto max-w-7xl px-5 py-20">
+        <p className="eyebrow">Ambientes</p><h2 className="mt-2 text-5xl">Categorias em destaque</h2>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{cats.map(([name, q, url]) => (
+          <Link key={name} to="/produtos" search={{ q }} className="group relative aspect-[3/4] overflow-hidden"><img src={url} alt={name} loading="lazy" className="size-full object-cover transition duration-700 group-hover:scale-105" /><span className="absolute inset-x-0 bottom-0 bg-background/90 p-4 font-display text-2xl">{name}</span></Link>
+        ))}</div>
+      </section>
+      <section className="bg-secondary"><div className="mx-auto max-w-7xl px-5 py-20">
+        <p className="eyebrow">Novidades</p><h2 className="mt-2 text-5xl">Produtos recém-adicionados</h2>
+        <div className="mt-10">{isLoading ? <p>Carregando…</p> : products?.length ? <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">{products.slice(0, 6).map((p) => <ProductCard key={p.node.id} product={p} />)}</div> : <EmptyProducts />}</div>
+      </div></section>
+      <section className="mx-auto max-w-4xl px-5 py-24 text-center"><p className="eyebrow">Atendimento</p><h2 className="mt-3 text-5xl">{s.promoTitle}</h2><p className="mt-5 text-muted-foreground">{s.promoText}</p></section>
+    </StoreLayout>
   );
 }
