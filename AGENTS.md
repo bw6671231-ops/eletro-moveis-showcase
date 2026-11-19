@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application boundaries
+- Use Shopify Storefront API as the sole source of purchasable products and carts; never duplicate commerce state in Cloud.
+- Store published site settings and drafts in Cloud with separate administrator roles; anonymous readers receive published fields only.
+- Keep custom Shopify administration blocked until store-owned Admin API credentials are provided; tool access is not runtime access.
+- Use TanStack leaf routes and shared store components for public pages; private administration lives under the managed authenticated layout.
