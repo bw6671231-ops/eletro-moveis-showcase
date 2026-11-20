@@ -1,10 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
-
-export interface SiteSettings {
-  storeName: string; heroTitle: string; heroText: string; about: string; promoTitle: string; promoText: string;
-  phone: string; whatsapp: string; address: string; hours: string; instagram: string; facebook: string;
-  pixEnabled: boolean; pixKey: string; pixKeyType: string; pixBeneficiary: string; pixBank: string; pixInstructions: string;
-}
+import { siteSettingsSchema, type SiteSettings } from "./store-schemas";
+export type { SiteSettings } from "./store-schemas";
 
 export const defaultSettings: SiteSettings = {
   storeName: "Eletrô Móveis Multimarcas",
@@ -15,6 +11,7 @@ export const defaultSettings: SiteSettings = {
   promoText: "Fale com nossa equipe para combinar peças, medidas e acabamentos.",
   phone: "", whatsapp: "", address: "Várzea, Rio Grande do Norte", hours: "", instagram: "", facebook: "",
   pixEnabled: false, pixKey: "", pixKeyType: "CPF/CNPJ", pixBeneficiary: "", pixBank: "", pixInstructions: "Após o pagamento, envie o comprovante pelo WhatsApp para confirmação manual.",
+  logoUrl: "", heroImages: [], heroAnimated: false, heroInterval: 6,
 };
 
 export const settingsQuery = {
@@ -22,7 +19,8 @@ export const settingsQuery = {
   queryFn: async (): Promise<SiteSettings> => {
     const { data, error } = await supabase.from("store_settings").select("published").eq("id", "main").maybeSingle();
     if (error) throw error;
-    return { ...defaultSettings, ...((data?.published as Partial<SiteSettings>) ?? {}) };
+    const result = siteSettingsSchema.safeParse({ ...defaultSettings, ...((data?.published as Partial<SiteSettings>) ?? {}) });
+    return result.success ? result.data : defaultSettings;
   },
 };
 

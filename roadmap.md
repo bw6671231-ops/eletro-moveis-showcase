@@ -1,5 +1,13 @@
 # Plataforma de móveis
 
+## Ampliação solicitada
+- [ ] Cores com preço, estoque e galeria própria na vitrine.
+- [ ] Logo, banners animados, rascunho e publicação no administrador.
+- [ ] Ficha de entrega com CPF validado enviada ao carrinho Shopify antes da compra.
+- [ ] Cadastro/edição/exclusão de produtos, entradas de estoque e pedidos: bloqueados até reivindicação da loja e credenciais próprias Shopify Admin.
+- [ ] Cadastro de conta do cliente e ficha de pedidos no painel: dependem da integração administrativa Shopify.
+- [ ] Testar personalização, seleção de cores e formulário em computador e celular.
+
 - [ ] Criar loja Shopify (nova loja escolhida).
 - [ ] Implementar vitrine premium, catálogo, variações, carrinho e pedidos.
 - [ ] Implementar acesso administrativo sem perfil adicional; permissões separadas.

@@ -8,15 +8,15 @@ export interface ShopifyProduct {
     id: string; title: string; description: string; handle: string; productType: string; vendor: string;
     priceRange: { minVariantPrice: { amount: string; currencyCode: string } };
     images: { edges: Array<{ node: { url: string; altText: string | null } }> };
-    variants: { edges: Array<{ node: { id: string; title: string; price: { amount: string; currencyCode: string }; compareAtPrice: { amount: string; currencyCode: string } | null; availableForSale: boolean; quantityAvailable: number | null; selectedOptions: Array<{ name: string; value: string }> } }> };
+    variants: { edges: Array<{ node: { id: string; title: string; image?: { url: string; altText: string | null } | null; price: { amount: string; currencyCode: string }; compareAtPrice: { amount: string; currencyCode: string } | null; availableForSale: boolean; quantityAvailable: number | null; selectedOptions: Array<{ name: string; value: string }> } }> };
     options: Array<{ name: string; values: string[] }>;
   };
 }
 
 const PRODUCT_FIELDS = `id title description handle productType vendor
   priceRange { minVariantPrice { amount currencyCode } }
-  images(first: 10) { edges { node { url altText } } }
-  variants(first: 100) { edges { node { id title price { amount currencyCode } compareAtPrice { amount currencyCode } availableForSale quantityAvailable selectedOptions { name value } } } }
+  images(first: 100) { edges { node { url altText } } }
+  variants(first: 100) { edges { node { id title image { url altText } price { amount currencyCode } compareAtPrice { amount currencyCode } availableForSale quantityAvailable selectedOptions { name value } } } }
   options { name values }`;
 
 export const PRODUCTS_QUERY = `query GetProducts($first: Int!, $query: String) { products(first: $first, query: $query) { edges { node { ${PRODUCT_FIELDS} } } } }`;
