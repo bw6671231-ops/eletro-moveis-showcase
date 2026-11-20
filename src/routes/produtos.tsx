@@ -5,7 +5,7 @@ import { ProductCard, EmptyProducts } from "@/components/store/ProductCard";
 import { fetchProducts } from "@/lib/shopify";
 
 export const Route = createFileRoute("/produtos")({
-  validateSearch: (s: Record<string, unknown>) => ({ q: typeof s.q === "string" ? s.q : undefined }),
+  validateSearch: (s: Record<string, unknown>) => ({ q: typeof s["q"] === "string" ? s["q"] : undefined }),
   head: () => ({ meta: [
     { title: "Produtos | Eletrô Móveis Multimarcas" },
     { name: "description", content: "Móveis e eletrodomésticos em Várzea, RN." },
