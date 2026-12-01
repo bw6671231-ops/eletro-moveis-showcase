@@ -54,10 +54,11 @@ export const saveAdminSettings = createServerFn({ method: "POST" })
   .inputValidator((d: Partial<SiteSettings>) => d)
   .handler(async ({ data }) => {
     await requireAdmin();
-    const clean: Record<string, string | boolean> = {};
+    const clean: Record<string, string | number | boolean | string[]> = {};
     for (const [k, v] of Object.entries(data)) {
-      if (typeof v === "boolean") clean[k] = v;
+      if (typeof v === "boolean" || typeof v === "number") clean[k] = v;
       else if (typeof v === "string") clean[k] = v.slice(0, 2000);
+      else if (Array.isArray(v)) clean[k] = v.filter((x): x is string => typeof x === "string").slice(0, 8).map((x) => x.slice(0, 2048));
     }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("store_settings").upsert({ id: "main", published: clean, draft: clean, updated_at: new Date().toISOString() });

@@ -6,15 +6,28 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { useCartStore } from "@/stores/cartStore";
 import { formatBRL } from "@/lib/shopify";
 import { settingsQuery, whatsappLink } from "@/lib/site-settings";
+import { CustomerForm } from "@/components/store/CustomerForm";
 
 export function CartDrawer() {
   const [open, setOpen] = useState(false);
-  const { items, isLoading, isSyncing, updateQuantity, removeItem, getCheckoutUrl, syncCart } = useCartStore();
+  const { items, isLoading, isSyncing, updateQuantity, removeItem, getCheckoutUrl, syncCart, customer } = useCartStore();
   const { data: settings } = useQuery(settingsQuery);
   const count = items.reduce((s, i) => s + i.quantity, 0);
   const total = items.reduce((s, i) => s + Number(i.price.amount) * i.quantity, 0);
   useEffect(() => { if (open) syncCart(); }, [open, syncCart]);
-  const summary = `Olá! Quero finalizar este pedido:\n${items.map((i) => `• ${i.quantity}x ${i.product.node.title} (${i.variantTitle}) — ${formatBRL(Number(i.price.amount) * i.quantity)}`).join("\n")}\nTotal: ${formatBRL(total)}`;
+  const summary = [
+    "Olá! Quero finalizar este pedido:",
+    ...items.map((i) => `• ${i.quantity}x ${i.product.node.title} (${i.variantTitle}) — ${formatBRL(Number(i.price.amount) * i.quantity)}`),
+    `Total: ${formatBRL(total)}`,
+    ...(customer
+      ? [
+          `Cliente: ${customer.name}`,
+          `CPF: ${customer.cpf}`,
+          `WhatsApp: ${customer.phone}`,
+          `Entrega: ${customer.street}, ${customer.number}${customer.complement ? ` — ${customer.complement}` : ""}, ${customer.district}, ${customer.city}/${customer.state} · CEP ${customer.zip}`,
+        ]
+      : []),
+  ].join("\n");
   const wa = settings ? whatsappLink(settings.whatsapp, summary) : null;
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -37,10 +50,12 @@ export function CartDrawer() {
               </div>
             </div>
           ))}
+          {items.length > 0 && <CustomerForm />}
         </div>
         {items.length > 0 && (
           <div className="space-y-3 border-t p-4">
             <div className="flex justify-between text-lg font-semibold"><span>Total</span><span>{formatBRL(total)}</span></div>
+            {!customer && <p className="text-xs text-muted-foreground">Preencha seus dados de entrega acima para que possamos emitir a ficha do pedido.</p>}
             <Button variant="hero" size="lg" className="w-full" disabled={isLoading || isSyncing} onClick={() => { const url = getCheckoutUrl(); if (url) { window.open(url, "_blank"); setOpen(false); } }}>
               {isLoading || isSyncing ? <Loader2 className="animate-spin" /> : <><ExternalLink /> Finalizar compra</>}
             </Button>

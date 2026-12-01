@@ -17,7 +17,9 @@ export function StoreLayout({ children }: { children: ReactNode }) {
     <div className="min-h-screen">
       <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center gap-6 px-5 py-4">
-          <Link to="/" className="shrink-0"><span className="block font-display text-2xl font-semibold leading-none">Eletrô Móveis</span><span className="eyebrow">Multimarcas</span></Link>
+          <Link to="/" className="shrink-0">{s.logoUrl
+            ? <img src={s.logoUrl} alt={s.storeName} className="h-10 w-auto object-contain md:h-12" />
+            : <><span className="block font-display text-2xl font-semibold leading-none">Eletrô Móveis</span><span className="eyebrow">Multimarcas</span></>}</Link>
           <nav className="hidden gap-6 text-sm md:flex"><Link to="/produtos" search={{ q: undefined }} className="hover:text-walnut">Produtos</Link><Link to="/sobre" className="hover:text-walnut">A loja</Link></nav>
           <form className="ml-auto hidden max-w-sm flex-1 items-center gap-2 border-b border-foreground/30 sm:flex" onSubmit={(e) => { e.preventDefault(); navigate({ to: "/produtos", search: { q: term || undefined } }); }}>
             <Search className="size-4 text-muted-foreground" /><input value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Buscar sofás, camas, geladeiras…" className="w-full bg-transparent py-2 text-sm outline-none" aria-label="Buscar produtos" />
