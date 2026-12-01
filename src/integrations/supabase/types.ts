@@ -16,21 +16,22 @@ export type Database = {
     Tables: {
       store_settings: {
         Row: {
-          draft: Json
+          draft: NonNullable<Json>
           id: string
-          published: Json
+          published: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          draft?: Json
+          draft?: NonNullable<Json>
           id?: string
-          published?: Json
+          published?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
-          draft?: Json
+          draft?: NonNullable<Json>
           id?: string
-          published?: Json
+          published?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -41,6 +42,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
