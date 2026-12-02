@@ -13,7 +13,15 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ProdutosRouteImport } from './routes/produtos'
 import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminAdicionarRouteImport } from './routes/admin.adicionar'
+import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configuracoes'
+import { Route as AdminExcluidosRouteImport } from './routes/admin.excluidos'
+import { Route as AdminPagamentosRouteImport } from './routes/admin.pagamentos'
+import { Route as AdminPersonalizarRouteImport } from './routes/admin.personalizar'
+import { Route as AdminProdutosRouteImport } from './routes/admin.produtos'
 import { Route as ProdutoHandleRouteImport } from './routes/produto.$handle'
+import { Route as AdminEditarIdRouteImport } from './routes/admin.editar.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,45 +43,147 @@ const SobreRoute = SobreRouteImport.update({
   path: '/sobre',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdicionarRoute = AdminAdicionarRouteImport.update({
+  id: '/adicionar',
+  path: '/adicionar',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminConfiguracoesRoute = AdminConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminExcluidosRoute = AdminExcluidosRouteImport.update({
+  id: '/excluidos',
+  path: '/excluidos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPagamentosRoute = AdminPagamentosRouteImport.update({
+  id: '/pagamentos',
+  path: '/pagamentos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPersonalizarRoute = AdminPersonalizarRouteImport.update({
+  id: '/personalizar',
+  path: '/personalizar',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminProdutosRoute = AdminProdutosRouteImport.update({
+  id: '/produtos',
+  path: '/produtos',
+  getParentRoute: () => AdminRoute,
+} as any)
 const ProdutoHandleRoute = ProdutoHandleRouteImport.update({
   id: '/produto/$handle',
   path: '/produto/$handle',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminEditarIdRoute = AdminEditarIdRouteImport.update({
+  id: '/editar/$id',
+  path: '/editar/$id',
+  getParentRoute: () => AdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/produtos': typeof ProdutosRoute
   '/sobre': typeof SobreRoute
+  '/admin/adicionar': typeof AdminAdicionarRoute
+  '/admin/configuracoes': typeof AdminConfiguracoesRoute
+  '/admin/excluidos': typeof AdminExcluidosRoute
+  '/admin/pagamentos': typeof AdminPagamentosRoute
+  '/admin/personalizar': typeof AdminPersonalizarRoute
+  '/admin/produtos': typeof AdminProdutosRoute
   '/produto/$handle': typeof ProdutoHandleRoute
+  '/admin/': typeof AdminIndexRoute
+  '/admin/editar/$id': typeof AdminEditarIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
   '/produtos': typeof ProdutosRoute
   '/sobre': typeof SobreRoute
+  '/admin/adicionar': typeof AdminAdicionarRoute
+  '/admin/configuracoes': typeof AdminConfiguracoesRoute
+  '/admin/excluidos': typeof AdminExcluidosRoute
+  '/admin/pagamentos': typeof AdminPagamentosRoute
+  '/admin/personalizar': typeof AdminPersonalizarRoute
+  '/admin/produtos': typeof AdminProdutosRoute
   '/produto/$handle': typeof ProdutoHandleRoute
+  '/admin': typeof AdminIndexRoute
+  '/admin/editar/$id': typeof AdminEditarIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/produtos': typeof ProdutosRoute
   '/sobre': typeof SobreRoute
+  '/admin/adicionar': typeof AdminAdicionarRoute
+  '/admin/configuracoes': typeof AdminConfiguracoesRoute
+  '/admin/excluidos': typeof AdminExcluidosRoute
+  '/admin/pagamentos': typeof AdminPagamentosRoute
+  '/admin/personalizar': typeof AdminPersonalizarRoute
+  '/admin/produtos': typeof AdminProdutosRoute
   '/produto/$handle': typeof ProdutoHandleRoute
+  '/admin/': typeof AdminIndexRoute
+  '/admin/editar/$id': typeof AdminEditarIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/produtos' | '/sobre' | '/produto/$handle'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/produtos'
+    | '/sobre'
+    | '/admin/adicionar'
+    | '/admin/configuracoes'
+    | '/admin/excluidos'
+    | '/admin/pagamentos'
+    | '/admin/personalizar'
+    | '/admin/produtos'
+    | '/produto/$handle'
+    | '/admin/'
+    | '/admin/editar/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/produtos' | '/sobre' | '/produto/$handle'
-  id: '__root__' | '/' | '/admin' | '/produtos' | '/sobre' | '/produto/$handle'
+  to:
+    | '/'
+    | '/produtos'
+    | '/sobre'
+    | '/admin/adicionar'
+    | '/admin/configuracoes'
+    | '/admin/excluidos'
+    | '/admin/pagamentos'
+    | '/admin/personalizar'
+    | '/admin/produtos'
+    | '/produto/$handle'
+    | '/admin'
+    | '/admin/editar/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/produtos'
+    | '/sobre'
+    | '/admin/adicionar'
+    | '/admin/configuracoes'
+    | '/admin/excluidos'
+    | '/admin/pagamentos'
+    | '/admin/personalizar'
+    | '/admin/produtos'
+    | '/produto/$handle'
+    | '/admin/'
+    | '/admin/editar/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AdminRoute: typeof AdminRoute
+  AdminRoute: typeof AdminRouteWithChildren
   ProdutosRoute: typeof ProdutosRoute
   SobreRoute: typeof SobreRoute
   ProdutoHandleRoute: typeof ProdutoHandleRoute
@@ -109,6 +219,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SobreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/adicionar': {
+      id: '/admin/adicionar'
+      path: '/adicionar'
+      fullPath: '/admin/adicionar'
+      preLoaderRoute: typeof AdminAdicionarRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/configuracoes': {
+      id: '/admin/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/admin/configuracoes'
+      preLoaderRoute: typeof AdminConfiguracoesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/excluidos': {
+      id: '/admin/excluidos'
+      path: '/excluidos'
+      fullPath: '/admin/excluidos'
+      preLoaderRoute: typeof AdminExcluidosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/pagamentos': {
+      id: '/admin/pagamentos'
+      path: '/pagamentos'
+      fullPath: '/admin/pagamentos'
+      preLoaderRoute: typeof AdminPagamentosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/personalizar': {
+      id: '/admin/personalizar'
+      path: '/personalizar'
+      fullPath: '/admin/personalizar'
+      preLoaderRoute: typeof AdminPersonalizarRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/produtos': {
+      id: '/admin/produtos'
+      path: '/produtos'
+      fullPath: '/admin/produtos'
+      preLoaderRoute: typeof AdminProdutosRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/produto/$handle': {
       id: '/produto/$handle'
       path: '/produto/$handle'
@@ -116,12 +275,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProdutoHandleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/editar/$id': {
+      id: '/admin/editar/$id'
+      path: '/editar/$id'
+      fullPath: '/admin/editar/$id'
+      preLoaderRoute: typeof AdminEditarIdRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminAdicionarRoute: typeof AdminAdicionarRoute
+  AdminConfiguracoesRoute: typeof AdminConfiguracoesRoute
+  AdminExcluidosRoute: typeof AdminExcluidosRoute
+  AdminPagamentosRoute: typeof AdminPagamentosRoute
+  AdminPersonalizarRoute: typeof AdminPersonalizarRoute
+  AdminProdutosRoute: typeof AdminProdutosRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  AdminEditarIdRoute: typeof AdminEditarIdRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminAdicionarRoute: AdminAdicionarRoute,
+  AdminConfiguracoesRoute: AdminConfiguracoesRoute,
+  AdminExcluidosRoute: AdminExcluidosRoute,
+  AdminPagamentosRoute: AdminPagamentosRoute,
+  AdminPersonalizarRoute: AdminPersonalizarRoute,
+  AdminProdutosRoute: AdminProdutosRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  AdminEditarIdRoute: AdminEditarIdRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AdminRoute: AdminRoute,
+  AdminRoute: AdminRouteWithChildren,
   ProdutosRoute: ProdutosRoute,
   SobreRoute: SobreRoute,
   ProdutoHandleRoute: ProdutoHandleRoute,

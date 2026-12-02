@@ -8,6 +8,12 @@
 - [x] Logo e carrossel animado da página inicial, editáveis no administrador.
 - [x] Ficha de entrega com CPF validado anexada ao pedido e ao resumo do WhatsApp.
 
+## Pedido atual
+- [x] Menu lateral com áreas separadas de configurações, personalização e pagamentos.
+- [x] Telas e operações protegidas de cadastro com características e variações, edição, exclusão recuperável e restauração preparadas para Shopify.
+- [ ] Liberar e verificar cadastro/edição/exclusão/restauração com produtos reais: depende da reivindicação e credenciais próprias Shopify.
+- [x] Painel autenticado verificado em computador e celulares de 587 e 375 px; configurações salvas e relidas, formulário por cor, menu e proteção após sair.
+
 ## Pendente
 - [ ] Rascunho e publicação separada da landing page.
 - [ ] WhatsApp preenchido pelo proprietário na administração.

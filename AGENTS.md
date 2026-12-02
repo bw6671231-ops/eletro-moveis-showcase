@@ -33,4 +33,6 @@ use the editor.
 - Use Shopify Storefront API as the sole source of purchasable products and carts; never duplicate commerce state in Cloud.
 - Store published site settings and drafts in Cloud with separate administrator roles; anonymous readers receive published fields only.
 - Keep custom Shopify administration blocked until store-owned Admin API credentials are provided; tool access is not runtime access.
-- Use TanStack leaf routes and shared store components for public pages; private administration lives under the managed authenticated layout.
+- Use TanStack leaf routes and shared store components for public pages; the existing password-only admin uses a shared /admin layout and server-validated signed sessions on every private operation. This preserves the owner’s password-only access.
+- Archive removed Shopify products and restore them as drafts, never permanently delete them, so the Excluded area retains recoverable records.
+- Keep Shopify administration in session-protected server functions with store-owned credentials; do not use agent tools as runtime APIs or mirror products in Cloud.
