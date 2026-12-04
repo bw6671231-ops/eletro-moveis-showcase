@@ -9,6 +9,8 @@
 - [x] Ficha de entrega com CPF validado anexada ao pedido e ao resumo do WhatsApp.
 
 ## Pedido atual
+- [x] Área Pedidos no menu, com ficha completa do cliente, itens, valores, situação, cópia e impressão; acesso e navegação verificados, ficha e ações testadas com dados de teste.
+- [ ] Verificar leitura de pedidos reais: depende de credenciais Shopify com acesso a pedidos e dados de clientes.
 - [x] Menu lateral com áreas separadas de configurações, personalização e pagamentos.
 - [x] Telas e operações protegidas de cadastro com características e variações, edição, exclusão recuperável e restauração preparadas para Shopify.
 - [ ] Liberar e verificar cadastro/edição/exclusão/restauração com produtos reais: depende da reivindicação e credenciais próprias Shopify.

@@ -88,3 +88,11 @@
 @utility soft-shadow { box-shadow: var(--shadow-soft); }
 @utility rise { animation: rise 0.8s ease-out both; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+.order-print-only { display: none; }
+@media print {
+  body:has(.order-detail) > :not(.order-detail) { display: none !important; }
+  .order-detail { position: static !important; transform: none !important; display: block !important; max-height: none !important; max-width: none !important; width: 100% !important; overflow: visible !important; border: none !important; box-shadow: none !important; }
+  .order-detail > :not(.order-print-only) { display: none !important; }
+  .order-print-only { display: block; white-space: pre-wrap; overflow-wrap: anywhere; font: 12pt/1.5 var(--font-sans); }
+}

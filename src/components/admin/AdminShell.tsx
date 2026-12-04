@@ -2,6 +2,7 @@ import { Link, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import {
   LayoutDashboard,
+  ClipboardList,
   Package,
   Plus,
   Trash2,
@@ -18,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { adminLogout } from "@/lib/admin.functions";
 const navigation = [
   { to: "/admin", label: "Visão geral", icon: LayoutDashboard },
+  { to: "/admin/pedidos", label: "Pedidos", icon: ClipboardList },
   { to: "/admin/produtos", label: "Produtos", icon: Package },
   { to: "/admin/adicionar", label: "Adicionar produto", icon: Plus },
   { to: "/admin/excluidos", label: "Excluídos", icon: Trash2 },

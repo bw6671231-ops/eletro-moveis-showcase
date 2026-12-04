@@ -18,6 +18,7 @@ import { Route as AdminAdicionarRouteImport } from './routes/admin.adicionar'
 import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configuracoes'
 import { Route as AdminExcluidosRouteImport } from './routes/admin.excluidos'
 import { Route as AdminPagamentosRouteImport } from './routes/admin.pagamentos'
+import { Route as AdminPedidosRouteImport } from './routes/admin.pedidos'
 import { Route as AdminPersonalizarRouteImport } from './routes/admin.personalizar'
 import { Route as AdminProdutosRouteImport } from './routes/admin.produtos'
 import { Route as ProdutoHandleRouteImport } from './routes/produto.$handle'
@@ -68,6 +69,11 @@ const AdminPagamentosRoute = AdminPagamentosRouteImport.update({
   path: '/pagamentos',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminPedidosRoute = AdminPedidosRouteImport.update({
+  id: '/pedidos',
+  path: '/pedidos',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminPersonalizarRoute = AdminPersonalizarRouteImport.update({
   id: '/personalizar',
   path: '/personalizar',
@@ -98,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
   '/admin/excluidos': typeof AdminExcluidosRoute
   '/admin/pagamentos': typeof AdminPagamentosRoute
+  '/admin/pedidos': typeof AdminPedidosRoute
   '/admin/personalizar': typeof AdminPersonalizarRoute
   '/admin/produtos': typeof AdminProdutosRoute
   '/produto/$handle': typeof ProdutoHandleRoute
@@ -112,6 +119,7 @@ export interface FileRoutesByTo {
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
   '/admin/excluidos': typeof AdminExcluidosRoute
   '/admin/pagamentos': typeof AdminPagamentosRoute
+  '/admin/pedidos': typeof AdminPedidosRoute
   '/admin/personalizar': typeof AdminPersonalizarRoute
   '/admin/produtos': typeof AdminProdutosRoute
   '/produto/$handle': typeof ProdutoHandleRoute
@@ -128,6 +136,7 @@ export interface FileRoutesById {
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
   '/admin/excluidos': typeof AdminExcluidosRoute
   '/admin/pagamentos': typeof AdminPagamentosRoute
+  '/admin/pedidos': typeof AdminPedidosRoute
   '/admin/personalizar': typeof AdminPersonalizarRoute
   '/admin/produtos': typeof AdminProdutosRoute
   '/produto/$handle': typeof ProdutoHandleRoute
@@ -145,6 +154,7 @@ export interface FileRouteTypes {
     | '/admin/configuracoes'
     | '/admin/excluidos'
     | '/admin/pagamentos'
+    | '/admin/pedidos'
     | '/admin/personalizar'
     | '/admin/produtos'
     | '/produto/$handle'
@@ -159,6 +169,7 @@ export interface FileRouteTypes {
     | '/admin/configuracoes'
     | '/admin/excluidos'
     | '/admin/pagamentos'
+    | '/admin/pedidos'
     | '/admin/personalizar'
     | '/admin/produtos'
     | '/produto/$handle'
@@ -174,6 +185,7 @@ export interface FileRouteTypes {
     | '/admin/configuracoes'
     | '/admin/excluidos'
     | '/admin/pagamentos'
+    | '/admin/pedidos'
     | '/admin/personalizar'
     | '/admin/produtos'
     | '/produto/$handle'
@@ -254,6 +266,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPagamentosRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/pedidos': {
+      id: '/admin/pedidos'
+      path: '/pedidos'
+      fullPath: '/admin/pedidos'
+      preLoaderRoute: typeof AdminPedidosRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/personalizar': {
       id: '/admin/personalizar'
       path: '/personalizar'
@@ -290,6 +309,7 @@ interface AdminRouteChildren {
   AdminConfiguracoesRoute: typeof AdminConfiguracoesRoute
   AdminExcluidosRoute: typeof AdminExcluidosRoute
   AdminPagamentosRoute: typeof AdminPagamentosRoute
+  AdminPedidosRoute: typeof AdminPedidosRoute
   AdminPersonalizarRoute: typeof AdminPersonalizarRoute
   AdminProdutosRoute: typeof AdminProdutosRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -301,6 +321,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminConfiguracoesRoute: AdminConfiguracoesRoute,
   AdminExcluidosRoute: AdminExcluidosRoute,
   AdminPagamentosRoute: AdminPagamentosRoute,
+  AdminPedidosRoute: AdminPedidosRoute,
   AdminPersonalizarRoute: AdminPersonalizarRoute,
   AdminProdutosRoute: AdminProdutosRoute,
   AdminIndexRoute: AdminIndexRoute,

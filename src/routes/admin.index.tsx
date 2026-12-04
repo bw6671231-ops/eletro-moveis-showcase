@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Package,
+  ClipboardList,
   Plus,
   Trash2,
   PanelsTopLeft,
@@ -15,6 +16,12 @@ export const Route = createFileRoute("/admin/")({
   component: Overview,
 });
 const areas = [
+  {
+    to: "/admin/pedidos",
+    title: "Pedidos",
+    description: "Pedidos e fichas completas dos clientes.",
+    icon: ClipboardList,
+  },
   {
     to: "/admin/adicionar",
     title: "Adicionar produto",
