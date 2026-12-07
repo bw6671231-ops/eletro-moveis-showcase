@@ -5,7 +5,6 @@ import { useState } from "react";
 import { ArrowLeft, Plus, Save, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { ConnectionNotice } from "./ConnectionNotice";
 import {
   emptyProduct,
   emptyVariant,
@@ -41,7 +40,6 @@ export function ProductEditor({ id }: { id?: string }) {
         Não foi possível carregar o produto. Tente novamente.
       </p>
     );
-  if (id && !connection.data?.configured) return <ConnectionNotice />;
   return (
     <EditorForm
       key={id ?? "new"}
@@ -77,7 +75,7 @@ function EditorForm({ initial, configured }: { initial: ProductEditorData; confi
       return;
     }
     if (!configured) {
-      setError("A gestão Shopify precisa ser conectada antes de salvar.");
+      setError("Não foi possível acessar o catálogo. Tente novamente.");
       return;
     }
     setBusy(true);
@@ -85,6 +83,8 @@ function EditorForm({ initial, configured }: { initial: ProductEditorData; confi
       const result = await save({ data: parsed.data });
       await qc.invalidateQueries({ queryKey: ["admin-products"] });
       await qc.invalidateQueries({ queryKey: ["admin-product"] });
+      await qc.invalidateQueries({ queryKey: ["products"] });
+      await qc.invalidateQueries({ queryKey: ["product"] });
       if (result.warning) toast.warning(result.warning);
       else toast.success("Produto salvo");
       await navigate({ to: "/admin/produtos" });
@@ -105,7 +105,6 @@ function EditorForm({ initial, configured }: { initial: ProductEditorData; confi
           </Link>
         </Button>
       </div>
-      {!configured && <ConnectionNotice />}
       <section className="space-y-5 border-b pb-7">
         <h2 className="text-2xl">Informações do produto</h2>
         <div className="grid gap-5 sm:grid-cols-2">
@@ -211,15 +210,16 @@ function EditorForm({ initial, configured }: { initial: ProductEditorData; confi
                   ["price", "Preço de venda (R$)"],
                   ["compareAtPrice", "Preço original (R$)"],
                   ["sku", "Código / SKU"],
+                  ["stock", "Quantidade em estoque"],
                   ["image", "Foto da cor (HTTPS)"],
                 ] as const
               ).map(([key, label]) => (
                 <label key={key} className="block space-y-1 text-sm">
                   <span>{label}</span>
                   <input
-                    type={key === "price" || key === "compareAtPrice" ? "number" : "text"}
+                    type={key === "price" || key === "compareAtPrice" || key === "stock" ? "number" : "text"}
                     min={key === "price" ? "0.01" : "0"}
-                    step="0.01"
+                    step={key === "stock" ? "1" : "0.01"}
                     required={key === "color" || key === "price"}
                     value={v[key]}
                     onChange={(e) =>
@@ -230,7 +230,7 @@ function EditorForm({ initial, configured }: { initial: ProductEditorData; confi
                             ? {
                                 ...item,
                                 [key]:
-                                  key === "price" || key === "compareAtPrice"
+                                  key === "price" || key === "compareAtPrice" || key === "stock"
                                     ? Number(e.target.value)
                                     : e.target.value,
                               }

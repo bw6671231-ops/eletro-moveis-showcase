@@ -14,6 +14,99 @@ export type Database = {
   }
   public: {
     Tables: {
+      store_order_limits: {
+        Row: {
+          count: number
+          key: string
+          started_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          count?: number
+          key: string
+          started_at?: string
+        }
+        Update: {
+          count?: number
+          key?: string
+          started_at?: string
+        }
+        Relationships: []
+      }
+      store_orders: {
+        Row: {
+          cancelled_at: string | null
+          created_at: string
+          customer: NonNullable<Json>
+          fulfillment_status: string
+          id: string
+          items: NonNullable<Json>
+          number: number
+          payment_status: string
+          request_id: string
+          session_key: string
+          total: number
+        }
+        ComputedFields: never
+        Insert: {
+          cancelled_at?: string | null
+          created_at?: string
+          customer: NonNullable<Json>
+          fulfillment_status?: string
+          id?: string
+          items: NonNullable<Json>
+          number?: never
+          payment_status?: string
+          request_id: string
+          session_key: string
+          total: number
+        }
+        Update: {
+          cancelled_at?: string | null
+          created_at?: string
+          customer?: NonNullable<Json>
+          fulfillment_status?: string
+          id?: string
+          items?: NonNullable<Json>
+          number?: never
+          payment_status?: string
+          request_id?: string
+          session_key?: string
+          total?: number
+        }
+        Relationships: []
+      }
+      store_products: {
+        Row: {
+          created_at: string
+          data: NonNullable<Json>
+          handle: string
+          id: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          data?: NonNullable<Json>
+          handle: string
+          id?: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          data?: NonNullable<Json>
+          handle?: string
+          id?: string
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       store_settings: {
         Row: {
           draft: NonNullable<Json>
@@ -35,6 +128,42 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      store_variants: {
+        Row: {
+          data: NonNullable<Json>
+          enabled: boolean
+          id: string
+          price: number
+          product_id: string
+          stock: number
+        }
+        ComputedFields: never
+        Insert: {
+          data?: NonNullable<Json>
+          enabled?: boolean
+          id?: string
+          price: number
+          product_id: string
+          stock?: number
+        }
+        Update: {
+          data?: NonNullable<Json>
+          enabled?: boolean
+          id?: string
+          price?: number
+          product_id?: string
+          stock?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_variants_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "store_products"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_roles: {
         Row: {
@@ -60,12 +189,31 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      create_store_product: { Args: { p_data: Json }; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      save_store_product: {
+        Args: { p_data: Json; p_id: string }
+        Returns: string
+      }
+      submit_store_order: {
+        Args: {
+          p_customer: Json
+          p_limit: string
+          p_lines: Json
+          p_request: string
+          p_session: string
+        }
+        Returns: Json
+      }
+      update_store_order: {
+        Args: { p_action: string; p_id: string }
+        Returns: undefined
       }
     }
     Enums: {

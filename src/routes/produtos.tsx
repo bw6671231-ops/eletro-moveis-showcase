@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { StoreLayout } from "@/components/store/StoreLayout";
 import { ProductCard, EmptyProducts } from "@/components/store/ProductCard";
-import { fetchProducts } from "@/lib/shopify";
+import { fetchProducts } from "@/lib/catalog.functions";
 
 export const Route = createFileRoute("/produtos")({
   validateSearch: (s: Record<string, unknown>) => ({ q: typeof s["q"] === "string" ? s["q"] : undefined }),
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/produtos")({
 
 function Produtos() {
   const { q } = Route.useSearch();
-  const { data, isLoading } = useQuery({ queryKey: ["products", q], queryFn: () => fetchProducts(q) });
+  const { data, isLoading } = useQuery({ queryKey: ["products", q], queryFn: () => fetchProducts({ data: { search: q ?? "" } }) });
   return (
     <StoreLayout>
       <section className="mx-auto max-w-7xl px-5 py-14">

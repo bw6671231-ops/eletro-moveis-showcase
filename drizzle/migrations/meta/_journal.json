@@ -8,6 +8,20 @@
       "when": 1795106413028,
       "tag": "0000_store_settings_and_admin_permissions",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796602262487,
+      "tag": "0001_native_store_products_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796602343664,
+      "tag": "0002_native_product_create_wrapper",
+      "breakpoints": true
     }
   ]
 }

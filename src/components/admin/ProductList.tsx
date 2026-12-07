@@ -17,7 +17,6 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { listAdminProducts, changeProductStatus } from "@/lib/admin-products.functions";
 import type { AdminProduct } from "@/lib/admin-products";
-import { ConnectionNotice } from "./ConnectionNotice";
 export function ProductList({ excluded = false }: { excluded?: boolean }) {
   const [term, setTerm] = useState("");
   const [search, setSearch] = useState("");
@@ -39,6 +38,8 @@ export function ProductList({ excluded = false }: { excluded?: boolean }) {
       await change({ data: { id: target.id, action: excluded ? "restore" : "exclude" } });
       setTarget(null);
       await qc.invalidateQueries({ queryKey: ["admin-products"] });
+      await qc.invalidateQueries({ queryKey: ["products"] });
+      await qc.invalidateQueries({ queryKey: ["product"] });
       toast.success(
         excluded ? "Produto restaurado como rascunho" : "Produto movido para Excluídos",
       );
@@ -61,7 +62,6 @@ export function ProductList({ excluded = false }: { excluded?: boolean }) {
           </Button>
         )}
       </div>
-      {result.data && !result.data.configured && <ConnectionNotice />}
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -134,7 +134,7 @@ export function ProductList({ excluded = false }: { excluded?: boolean }) {
                     : p.status === "ARCHIVED"
                       ? "Excluído"
                       : "Rascunho"}{" "}
-                  · {p.variants.nodes.length} variações
+                  · {p.variants.nodes.length} variações · {p.variants.nodes.reduce((sum, v) => sum + (v.stock ?? 0), 0)} em estoque
                 </p>
               </div>
               <div className="flex gap-2">

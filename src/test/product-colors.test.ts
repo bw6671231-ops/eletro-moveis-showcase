@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { ShopifyProduct } from "@/lib/shopify";
+import type { StoreProduct } from "@/lib/store-catalog";
 import { colorChoices, colorGallery, colorOptionName, selectVariant } from "@/lib/product-variants";
 
 const product = {
@@ -22,7 +22,7 @@ const product = {
     },
     options: [{ name: "Cor", values: ["Veludo", "Linho"] }],
   },
-} as unknown as ShopifyProduct;
+} as unknown as StoreProduct;
 
 describe("Cores do produto", () => {
   it("reconhece a opção de cor", () => {

@@ -30,11 +30,11 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application boundaries
-- Use Shopify Storefront API as the sole source of purchasable products and carts; never duplicate commerce state in Cloud.
+- Use Cloud as the single source of product, variant stock and order data; carts hold intent only and the server recalculates prices when submitting an order.
 - Store published site settings and drafts in Cloud with separate administrator roles; anonymous readers receive published fields only.
-- Keep custom Shopify administration blocked until store-owned Admin API credentials are provided; tool access is not runtime access.
+- Native commerce mutations run through server functions with the existing signed password-only admin session; database functions execute privileged transactions only for service_role.
 - Use TanStack leaf routes and shared store components for public pages; the existing password-only admin uses a shared /admin layout and server-validated signed sessions on every private operation. This preserves the owner’s password-only access.
-- Archive removed Shopify products and restore them as drafts, never permanently delete them, so the Excluded area retains recoverable records.
-- Keep Shopify administration in session-protected server functions with store-owned credentials; do not use agent tools as runtime APIs or mirror products in Cloud.
-- Read orders and customer sheets directly from Shopify in session-protected functions without caching private responses; cart attributes supply CPF and structured delivery fields, avoiding duplicated commerce data.
+- Archive removed products and restore them as drafts so Excluded retains recoverable records.
+- Save product variants and reserve order stock atomically in SQL; order snapshots preserve historical item prices and customer details.
+- Customer orders require server-validated delivery data, durable rate limits and session-scoped idempotency; private sheets remain readable only through signed admin sessions without caching.
 - Keep admin navigation metadata shared by the sidebar and overview so editing destinations stay consistent; copy the private panel link from the current origin without exposing it in public navigation.

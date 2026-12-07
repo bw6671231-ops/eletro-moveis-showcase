@@ -43,9 +43,9 @@ export function orderSheet(order: AdminOrder) {
     ...(order.cancelledAt ? ["Pedido cancelado"] : []),
     ...Object.entries({ Cliente: c.name, CPF: c.cpf, WhatsApp: c.phone, "E-mail": c.email, Rua: c.street, "Número": c.number, Complemento: c.complement, Bairro: c.district, Cidade: c.city, UF: c.state, CEP: c.zip, "País": c.country }).map(([key, value]) => `${key}: ${value || "Não informado"}`),
     "", "Itens:", ...order.lineItems.nodes.map((i) => `${i.quantity}x ${i.title}${i.variantTitle ? ` — ${i.variantTitle}` : ""} | SKU: ${i.sku || "Não informado"} | ${orderMoney(i.discountedTotalSet)}`),
-    ...(order.lineItems.pageInfo.hasNextPage ? ["Há mais itens neste pedido; consulte a Shopify para a lista completa."] : []),
+    ...(order.lineItems.pageInfo.hasNextPage ? ["Há mais itens neste pedido; consulte a loja para a lista completa."] : []),
     `Subtotal: ${orderMoney(order.subtotalPriceSet)}`, `Descontos: ${orderMoney(order.totalDiscountsSet)}`,
-    `Frete: ${orderMoney(order.totalShippingPriceSet)}`, `Total: ${orderMoney(order.totalPriceSet)}`,
+    `Frete a combinar: ${orderMoney(order.totalShippingPriceSet)}`, `Total: ${orderMoney(order.totalPriceSet)}`,
     `Observações: ${order.note || "Não informadas"}`,
   ].join("\n");
 }

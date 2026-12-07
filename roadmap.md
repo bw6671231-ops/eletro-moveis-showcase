@@ -9,6 +9,8 @@
 - [x] Ficha de entrega com CPF validado anexada ao pedido e ao resumo do WhatsApp.
 
 ## Pedido atual
+- [ ] Substituir Shopify por catálogo próprio, estoque por variação e pedidos com ficha completa no painel.
+- [ ] Verificar cadastro, edição, exclusão/restauração, compra e leitura da ficha com dados de teste removidos ao final.
 - [x] Acesso privado com tela profissional, link copiável, menu agrupado, visão geral e edição organizada; login, salvamento e leitura de configurações, navegação e saída verificados em computador e celular de 360 px.
 - [x] Área Pedidos no menu, com ficha completa do cliente, itens, valores, situação, cópia e impressão; acesso e navegação verificados, ficha e ações testadas com dados de teste.
 - [ ] Verificar leitura de pedidos reais: depende de credenciais Shopify com acesso a pedidos e dados de clientes.

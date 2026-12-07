@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { StoreLayout } from "@/components/store/StoreLayout";
 import { ProductCard, EmptyProducts } from "@/components/store/ProductCard";
 import { Button } from "@/components/ui/button";
-import { fetchProducts } from "@/lib/shopify";
+import { fetchProducts } from "@/lib/catalog.functions";
 import { settingsQuery, defaultSettings, type SiteSettings } from "@/lib/site-settings";
 import hero from "@/assets/furniture-hero.asset.json";
 import sala from "@/assets/sala.asset.json";
@@ -63,7 +63,7 @@ function Hero({ s }: { s: SiteSettings }) {
 
 function Index() {
   const s = useQuery(settingsQuery).data ?? defaultSettings;
-  const { data: products, isLoading } = useQuery({ queryKey: ["products", undefined], queryFn: () => fetchProducts() });
+  const { data: products, isLoading } = useQuery({ queryKey: ["products", undefined], queryFn: () => fetchProducts({ data: { search: "" } }) });
   return (
     <StoreLayout>
       <Hero s={s} />

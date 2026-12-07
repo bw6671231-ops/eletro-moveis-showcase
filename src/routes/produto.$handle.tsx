@@ -4,7 +4,8 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { StoreLayout } from "@/components/store/StoreLayout";
 import { Button } from "@/components/ui/button";
-import { fetchProduct, formatBRL } from "@/lib/shopify";
+import { formatBRL } from "@/lib/store-catalog";
+import { fetchProduct } from "@/lib/catalog.functions";
 import { colorChoices, colorGallery, colorOptionName, selectVariant } from "@/lib/product-variants";
 import { useCartStore } from "@/stores/cartStore";
 
@@ -21,7 +22,7 @@ export const Route = createFileRoute("/produto/$handle")({
 
 function Produto() {
   const { handle } = Route.useParams();
-  const { data: product, isLoading } = useQuery({ queryKey: ["product", handle], queryFn: () => fetchProduct(handle) });
+  const { data: product, isLoading } = useQuery({ queryKey: ["product", handle], queryFn: () => fetchProduct({ data: { handle } }) });
   const [pickedColor, setPickedColor] = useState<string | null>(null);
   const [pickedOthers, setPickedOthers] = useState<Record<string, string>>({});
   const [shot, setShot] = useState(0);

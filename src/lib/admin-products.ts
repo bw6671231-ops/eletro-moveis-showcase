@@ -3,7 +3,7 @@ import { imageUrl } from "./store-schemas";
 
 export const productEditorSchema = z
   .object({
-    id: z.string().optional(),
+    id: z.string().uuid().optional(),
     title: z.string().trim().min(2, "Informe o nome do produto.").max(200),
     description: z.string().max(20000),
     category: z.string().trim().min(1, "Informe a categoria.").max(200),
@@ -14,7 +14,7 @@ export const productEditorSchema = z
     variants: z
       .array(
         z.object({
-          id: z.string().optional(),
+          id: z.string().uuid().optional(),
           color: z.string().trim().min(1, "Informe a cor.").max(100),
           size: z.string().trim().max(100),
           model: z.string().trim().max(100),
@@ -22,6 +22,7 @@ export const productEditorSchema = z
           compareAtPrice: z.number().finite().nonnegative(),
           sku: z.string().trim().max(100),
           image: imageUrl,
+          stock: z.number().int().min(0).max(1000000).default(0),
         }),
       )
       .min(1, "Adicione ao menos uma variação.")
@@ -66,6 +67,7 @@ export type AdminProduct = {
     nodes: Array<{
       id: string;
       price: string;
+      stock?: number;
       compareAtPrice: string | null;
       sku: string;
       image: { url: string } | null;
@@ -83,6 +85,7 @@ export const emptyVariant = () => ({
   compareAtPrice: 0,
   sku: "",
   image: "",
+  stock: 0,
 });
 export const emptyProduct = (): ProductEditorData => ({
   title: "",
@@ -113,6 +116,7 @@ export function editorFromProduct(p: AdminProduct): ProductEditorData {
       compareAtPrice: Number(v.compareAtPrice ?? 0),
       sku: v.sku ?? "",
       image: v.image?.url ?? "",
+      stock: v.stock ?? 0,
     })),
   };
 }

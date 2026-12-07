@@ -2,11 +2,11 @@ import { Link } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { formatBRL, type ShopifyProduct } from "@/lib/shopify";
+import { formatBRL, type StoreProduct } from "@/lib/store-catalog";
 import { colorChoices } from "@/lib/product-variants";
 import { useCartStore } from "@/stores/cartStore";
 
-export function ProductCard({ product }: { product: ShopifyProduct }) {
+export function ProductCard({ product }: { product: StoreProduct }) {
   const addItem = useCartStore((s) => s.addItem); const loading = useCartStore((s) => s.isLoading);
   const p = product.node; const variant = p.variants.edges.find((v) => v.node.availableForSale)?.node; const image = p.images.edges[0]?.node;
   const colors = colorChoices(p).filter((c) => c.available);
