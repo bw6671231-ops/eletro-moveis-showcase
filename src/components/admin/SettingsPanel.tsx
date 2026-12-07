@@ -1,4 +1,4 @@
-import { getRouteApi } from "@tanstack/react-router";
+import { getRouteApi, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -39,6 +39,7 @@ export function SettingsPanel({ section }: { section: "settings" | "appearance" 
   const [busy, setBusy] = useState(false);
   const save = useServerFn(saveAdminSettings);
   const qc = useQueryClient();
+  const router = useRouter();
   const title =
     section === "settings"
       ? "Configurações"
@@ -59,6 +60,7 @@ export function SettingsPanel({ section }: { section: "settings" | "appearance" 
     try {
       await save({ data: parsed.data });
       await qc.invalidateQueries({ queryKey: ["site-settings"] });
+      await router.invalidate();
       setS(parsed.data);
       toast.success("Alterações salvas");
     } catch {
@@ -69,7 +71,10 @@ export function SettingsPanel({ section }: { section: "settings" | "appearance" 
   }
   return (
     <form onSubmit={submit} className="max-w-3xl space-y-7">
-      <h1 className="text-4xl">{title}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b pb-6">
+        <h1 className="text-4xl">{title}</h1>
+        <Button type="submit" disabled={busy}><Save />{busy ? "Salvando…" : "Salvar alterações"}</Button>
+      </div>
       {section === "appearance" && (
         <>
           <section className="space-y-3 border-b pb-6">
@@ -178,10 +183,10 @@ export function SettingsPanel({ section }: { section: "settings" | "appearance" 
           Mostrar pagamento por Pix
         </label>
       )}
-      <Button type="submit" disabled={busy}>
+      <div className="border-t pt-6"><Button type="submit" disabled={busy}>
         <Save />
         {busy ? "Salvando…" : "Salvar alterações"}
-      </Button>
+      </Button></div>
     </form>
   );
 }

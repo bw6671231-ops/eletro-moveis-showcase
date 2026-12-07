@@ -1,7 +1,8 @@
 import { createFileRoute, Outlet, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
-import { LockKeyhole } from "lucide-react";
+import { LockKeyhole, Eye, EyeOff, ArrowLeft, ArrowRight, ShieldCheck } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { adminLogin, adminStatus, getAdminSettings } from "@/lib/admin.functions";
 import { defaultSettings } from "@/lib/site-settings";
@@ -34,10 +35,16 @@ function Login() {
   const login = useServerFn(adminLogin);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [visible, setVisible] = useState(false);
   return (
-    <div className="grid min-h-screen place-items-center px-5">
+    <div className="admin-workspace flex min-h-screen flex-col bg-card">
+      <header className="flex items-center justify-between gap-4 border-b px-5 py-5 sm:px-10">
+        <p className="font-display text-xl leading-tight sm:text-2xl">Eletrô Móveis <span className="block font-sans text-xs text-muted-foreground">Multimarcas</span></p>
+        <Button asChild variant="ghost" size="sm"><Link to="/"><ArrowLeft /> Ver loja</Link></Button>
+      </header>
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 py-12">
       <form
-        className="w-full max-w-sm space-y-5"
+        className="w-full space-y-6"
         onSubmit={async (e) => {
           e.preventDefault();
           setBusy(true);
@@ -54,28 +61,38 @@ function Login() {
           }
         }}
       >
-        <LockKeyhole className="size-8 text-walnut" />
-        <h1 className="text-4xl">Administração</h1>
+        <div>
+          <div className="mb-6 grid size-12 place-items-center rounded-md border bg-secondary text-primary"><LockKeyhole className="size-5" /></div>
+          <p className="mb-3 text-xs font-semibold text-muted-foreground">PAINEL DO PROPRIETÁRIO</p>
+          <h1 className="text-4xl">Administração</h1>
+          <p className="mt-3 text-sm text-muted-foreground">Eletrô Móveis Multimarcas</p>
+        </div>
         <label className="block space-y-2 text-sm">
-          <span>Senha</span>
+          <span className="font-semibold">Senha de acesso</span>
+          <div className="relative">
           <input
             required
             name="password"
-            type="password"
+            type={visible ? "text" : "password"}
             autoComplete="current-password"
             aria-label="Senha"
-            className="w-full border bg-background px-3 py-3"
+            className="w-full rounded-md border bg-background py-3 pl-3 pr-12 outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
+          <Button type="button" variant="ghost" size="icon" className="absolute right-1 top-1" aria-label={visible ? "Ocultar senha" : "Mostrar senha"} onClick={() => setVisible(!visible)}>{visible ? <EyeOff /> : <Eye />}</Button>
+          </div>
         </label>
         {error && (
           <p role="alert" className="text-sm text-destructive">
             {error}
           </p>
         )}
-        <Button type="submit" disabled={busy} className="w-full">
-          {busy ? "Entrando…" : "Entrar"}
+        <Button type="submit" disabled={busy} className="h-12 w-full justify-between">
+          {busy ? "Entrando…" : "Entrar no painel"}<ArrowRight />
         </Button>
       </form>
+      <p className="mt-8 flex items-center gap-2 border-t pt-6 text-xs text-muted-foreground"><ShieldCheck className="size-4 shrink-0" /> Acesso exclusivo do administrador</p>
+      </main>
+      <footer className="px-6 pb-6 text-center text-xs text-muted-foreground">Eletrô Móveis Multimarcas · Administração</footer>
     </div>
   );
 }

@@ -90,6 +90,24 @@
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
 .order-print-only { display: none; }
+.admin-workspace h1, .admin-workspace h2, .admin-workspace h3 { letter-spacing: 0; }
+.admin-workspace h1 { overflow-wrap: anywhere; }
+.admin-workspace input:not([type="checkbox"]), .admin-workspace textarea, .admin-workspace select {
+  border-radius: var(--radius-md);
+  background: var(--card);
+  min-height: 2.75rem;
+  transition: border-color 150ms ease;
+}
+.admin-workspace input:focus-visible, .admin-workspace textarea:focus-visible, .admin-workspace select:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+@media (max-width: 639px) {
+  .admin-workspace h1 { font-size: 2rem; line-height: 1.15; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-workspace * { transition: none !important; }
+}
 @media print {
   body:has(.order-detail) > :not(.order-detail) { display: none !important; }
   .order-detail { position: static !important; transform: none !important; display: block !important; max-height: none !important; max-width: none !important; width: 100% !important; overflow: visible !important; border: none !important; box-shadow: none !important; }

@@ -37,3 +37,4 @@ use the editor.
 - Archive removed Shopify products and restore them as drafts, never permanently delete them, so the Excluded area retains recoverable records.
 - Keep Shopify administration in session-protected server functions with store-owned credentials; do not use agent tools as runtime APIs or mirror products in Cloud.
 - Read orders and customer sheets directly from Shopify in session-protected functions without caching private responses; cart attributes supply CPF and structured delivery fields, avoiding duplicated commerce data.
+- Keep admin navigation metadata shared by the sidebar and overview so editing destinations stay consistent; copy the private panel link from the current origin without exposing it in public navigation.
