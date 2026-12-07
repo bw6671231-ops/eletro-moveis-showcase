@@ -9,7 +9,7 @@
 - [x] Ficha de entrega com CPF validado anexada ao pedido e ao resumo do WhatsApp.
 
 ## Pedido atual
-- [ ] Organizar acesso privado, menu agrupado, visão geral e telas de edição; verificar navegação e salvamento em computador e celular.
+- [x] Acesso privado com tela profissional, link copiável, menu agrupado, visão geral e edição organizada; login, salvamento e leitura de configurações, navegação e saída verificados em computador e celular de 360 px.
 - [x] Área Pedidos no menu, com ficha completa do cliente, itens, valores, situação, cópia e impressão; acesso e navegação verificados, ficha e ações testadas com dados de teste.
 - [ ] Verificar leitura de pedidos reais: depende de credenciais Shopify com acesso a pedidos e dados de clientes.
 - [x] Menu lateral com áreas separadas de configurações, personalização e pagamentos.

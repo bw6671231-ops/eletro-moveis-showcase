@@ -73,7 +73,10 @@ export function SettingsPanel({ section }: { section: "settings" | "appearance" 
     <form onSubmit={submit} className="max-w-3xl space-y-7">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b pb-6">
         <h1 className="text-4xl">{title}</h1>
-        <Button type="submit" disabled={busy}><Save />{busy ? "Salvando…" : "Salvar alterações"}</Button>
+        <Button type="submit" disabled={busy}>
+          <Save />
+          {busy ? "Salvando…" : "Salvar alterações"}
+        </Button>
       </div>
       {section === "appearance" && (
         <>
@@ -183,10 +186,12 @@ export function SettingsPanel({ section }: { section: "settings" | "appearance" 
           Mostrar pagamento por Pix
         </label>
       )}
-      <div className="border-t pt-6"><Button type="submit" disabled={busy}>
-        <Save />
-        {busy ? "Salvando…" : "Salvar alterações"}
-      </Button></div>
+      <div className="border-t pt-6">
+        <Button type="submit" disabled={busy}>
+          <Save />
+          {busy ? "Salvando…" : "Salvar alterações"}
+        </Button>
+      </div>
     </form>
   );
 }
