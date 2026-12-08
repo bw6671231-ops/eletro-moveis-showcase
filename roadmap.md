@@ -13,16 +13,16 @@
 - [ ] Verificar cadastro, edição, exclusão/restauração, compra e leitura da ficha com dados de teste removidos ao final.
 - [x] Acesso privado com tela profissional, link copiável, menu agrupado, visão geral e edição organizada; login, salvamento e leitura de configurações, navegação e saída verificados em computador e celular de 360 px.
 - [x] Área Pedidos no menu, com ficha completa do cliente, itens, valores, situação, cópia e impressão; acesso e navegação verificados, ficha e ações testadas com dados de teste.
-- [ ] Verificar leitura de pedidos reais: depende de credenciais Shopify com acesso a pedidos e dados de clientes.
+- [ ] Verificar recebimento de pedidos com ficha completa pelo comércio próprio.
 - [x] Menu lateral com áreas separadas de configurações, personalização e pagamentos.
-- [x] Telas e operações protegidas de cadastro com características e variações, edição, exclusão recuperável e restauração preparadas para Shopify.
-- [ ] Liberar e verificar cadastro/edição/exclusão/restauração com produtos reais: depende da reivindicação e credenciais próprias Shopify.
+- [x] Telas e operações protegidas de cadastro com características e variações, edição, exclusão recuperável e restauração integradas ao comércio próprio.
+- [ ] Verificar cadastro, edição, exclusão e restauração no catálogo próprio.
 - [x] Painel autenticado verificado em computador e celulares de 587 e 375 px; configurações salvas e relidas, formulário por cor, menu e proteção após sair.
 
 ## Pendente
 - [ ] Rascunho e publicação separada da landing page.
 - [ ] WhatsApp preenchido pelo proprietário na administração.
 - [ ] Produtos reais cadastrados pelo proprietário; não criar produtos fictícios.
-- [ ] Cadastro/edição/exclusão de produtos, entradas de estoque e pedidos no painel: bloqueado até reivindicação da loja e credenciais próprias da Shopify Admin.
+- [ ] Concluir envio do pedido pelo carrinho e validar estoque e ficha no painel.
 - [ ] Biblioteca de mídia: política do workspace bloqueia armazenamento público.
 - [ ] Testar personalização, seleção de cores e formulário em computador e celular.

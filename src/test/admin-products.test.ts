@@ -11,8 +11,8 @@ describe("gestão de produtos", () => {
       title: "Guarda-roupa",
       category: "Quarto",
       variants: [
-        { color: "Branco", size: "", model: "", price: 899, compareAtPrice: 0, sku: "", image: "" },
-        { color: "Preto", size: "", model: "", price: 999, compareAtPrice: 0, sku: "", image: "" },
+        { color: "Branco", size: "", model: "", price: 899, compareAtPrice: 0, sku: "", image: "", stock: 5 },
+        { color: "Preto", size: "", model: "", price: 999, compareAtPrice: 0, sku: "", image: "", stock: 5 },
       ],
     };
     expect(productEditorSchema.parse(product).variants.map((v) => v.price)).toEqual([899, 999]);
@@ -22,8 +22,8 @@ describe("gestão de produtos", () => {
     product.title = "Guarda-roupa";
     product.category = "Quarto";
     product.variants = [
-      { color: "Branco", size: "", model: "", price: 899, compareAtPrice: 0, sku: "", image: "" },
-      { color: "Branco", size: "", model: "", price: 999, compareAtPrice: 0, sku: "", image: "" },
+      { color: "Branco", size: "", model: "", price: 899, compareAtPrice: 0, sku: "", image: "", stock: 5 },
+      { color: "Branco", size: "", model: "", price: 999, compareAtPrice: 0, sku: "", image: "", stock: 5 },
     ];
     expect(productEditorSchema.safeParse(product).success).toBe(false);
   });

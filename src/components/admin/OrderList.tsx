@@ -70,7 +70,7 @@ export function OrderDetails({ order }: { order: AdminOrder }) {
     <DialogTitle className="text-3xl">Ficha do pedido {order.name}</DialogTitle>
     <DialogDescription>{new Date(order.createdAt).toLocaleString("pt-BR")} · {orderStatus(fresh.displayFinancialStatus)} · {fresh.cancelledAt ? "Cancelado" : orderStatus(fresh.displayFulfillmentStatus)}</DialogDescription>
     <div className="flex flex-wrap gap-2">
-      <Button variant="outline" onClick={async () => { try { await navigator.clipboard.writeText(orderSheet(order)); toast.success("Ficha copiada"); } catch { toast.error("Não foi possível copiar a ficha."); } }}><Copy />Copiar ficha</Button>
+      <Button variant="outline" onClick={async () => { try { await navigator.clipboard.writeText(orderSheet(fresh)); toast.success("Ficha copiada"); } catch { toast.error("Não foi possível copiar a ficha."); } }}><Copy />Copiar ficha</Button>
       <Button variant="outline" onClick={() => window.print()}><Printer />Imprimir</Button>
       {/^\d{12,15}$/.test(whatsapp) && <Button asChild variant="outline"><a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer"><MessageCircle />WhatsApp do cliente</a></Button>}
     </div>
@@ -90,6 +90,6 @@ export function OrderDetails({ order }: { order: AdminOrder }) {
     <section className="space-y-4 border-t pt-4"><h2 className="text-2xl">Produtos do pedido</h2><div className="divide-y">{order.lineItems.nodes.map((item) => <div key={item.id} className="flex justify-between gap-4 py-3 text-sm"><div className="min-w-0"><p className="break-words font-semibold">{item.quantity}x {item.title}</p><p className="break-words text-muted-foreground">{item.variantTitle || "Sem variação"} · SKU: {item.sku || "Não informado"}</p></div><p className="shrink-0">{orderMoney(item.discountedTotalSet)}</p></div>)}</div>{order.lineItems.pageInfo.hasNextPage && <p role="status" className="text-sm text-muted-foreground">Este pedido tem mais de 250 itens. Consulte a loja para a lista completa.</p>}</section>
     <dl className="space-y-2 border-t pt-4 text-sm">{[["Subtotal", order.subtotalPriceSet], ["Descontos", order.totalDiscountsSet], ["Frete a combinar", order.totalShippingPriceSet], ["Total", order.totalPriceSet]].map(([label, money]) => typeof label === "string" && typeof money !== "string" && money ? <div key={label} className="flex justify-between gap-3"><dt>{label}</dt><dd className="font-semibold">{orderMoney(money)}</dd></div> : null)}</dl>
     <section className="border-t pt-4"><h2 className="text-2xl">Observações</h2><p className="mt-2 whitespace-pre-wrap break-words text-sm">{order.note || "Não informadas"}</p></section>
-    <pre className="order-print-only">{orderSheet(order)}</pre>
+    <pre className="order-print-only">{orderSheet(fresh)}</pre>
   </DialogContent>;
 }

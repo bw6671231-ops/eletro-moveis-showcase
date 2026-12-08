@@ -38,3 +38,5 @@ use the editor.
 - Save product variants and reserve order stock atomically in SQL; order snapshots preserve historical item prices and customer details.
 - Customer orders require server-validated delivery data, durable rate limits and session-scoped idempotency; private sheets remain readable only through signed admin sessions without caching.
 - Keep admin navigation metadata shared by the sidebar and overview so editing destinations stay consistent; copy the private panel link from the current origin without exposing it in public navigation.
+
+- Keep the cart checkout in the shared CartDrawer calling native order server functions; show the returned receipt only after persistence succeeds so customer confirmations match durable orders.
